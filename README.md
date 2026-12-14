@@ -173,12 +173,9 @@ This repository holds the agent service and the Marketplace installer bundle.
 Requires Python 3.10+.
 
 ```bash
-pip install -e ".[dev]"   # install the service and test deps
-pytest                    # run the test suite
-
-# Optional pre-commit hooks (gitleaks + the internal-data denylist scan).
-# pre-commit isn't in the dev lock yet, so install it first:
-pip install pre-commit && pre-commit install
+pip install --require-hashes -r requirements-dev.lock   # pinned dev + test deps
+pytest                                                   # run the test suite
+pre-commit install                                       # gitleaks + internal-data denylist hooks
 ```
 
 Runtime configuration (environment variables):
@@ -189,4 +186,3 @@ Runtime configuration (environment variables):
 | `OSS_CLIENT`      | `rest`, `mock`         | Endor data source                  |
 | `OSS_UI_PROTOCOL` | `a2ui`                 | interactive UI protocol for Gemini |
 | `OSS_BRAND_COLOR` | hex string             | brand color for A2UI surfaces      |
-
